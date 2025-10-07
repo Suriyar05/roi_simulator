@@ -1,23 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+
+import React, { useState, useEffect } from 'react';
+import ScenarioForm from './ScenarioForm';
+import ScenarioList from './ScenarioList';
+import ReportGenerator from './ReportGenerator';
 
 function App() {
+  const [scenarios, setScenarios] = useState([]);
+
+  // Fetch saved scenarios on component mount
+  useEffect(() => {
+    fetch('/scenarios')
+      .then((res) => res.json())
+      .then((data) => setScenarios(data));
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <h1>Invoicing ROI Simulator</h1>
+      <ScenarioForm setScenarios={setScenarios} />
+      <ScenarioList scenarios={scenarios} />
+      <ReportGenerator />
     </div>
   );
 }
